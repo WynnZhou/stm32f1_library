@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "iic.h": "c",
+        "ltc2991.h": "c"
+    }
+}
