@@ -156,7 +156,7 @@ void TIM6_IRQHandler(void)
 {
     if (TIM_GetITStatus(TIM6, TIM_IT_Update) == SET)
     {
-        TIM_ClearITPendingBit(TIM6, TIM_IT_Update);  // 清除标志        
+        TIM_ClearITPendingBit(TIM6, TIM_IT_Update);  /* 清除标志         */
     }
 }
 
@@ -164,7 +164,7 @@ void TIM7_IRQHandler(void)
 {
     if (TIM_GetITStatus(TIM7, TIM_IT_Update) == SET) 
     {
-        TIM_ClearITPendingBit(TIM7, TIM_IT_Update);  // 清除标志
+        TIM_ClearITPendingBit(TIM7, TIM_IT_Update);  /* 清除标志 */
     }
 }
 
@@ -180,7 +180,7 @@ static void USART_IRQHandler_Template(USART_Dev *usart, void (*func)(void))
 {
     USART_TypeDef* USARTx = usart->USARTx;
     
-    // 清除标志位：先读 SR 寄存器，在读 DR 寄存器
+    /* 清除标志位：先读 SR 寄存器，在读 DR 寄存器 */
     /* USART 接收缓冲区非空中断 */
     if (USART_GetITStatus(USARTx, USART_IT_RXNE) != RESET)
     {
@@ -190,25 +190,25 @@ static void USART_IRQHandler_Template(USART_Dev *usart, void (*func)(void))
         func();
     }
     
-    // 清除标志位：先读 SR 寄存器，在读 DR 寄存器
+    /* 清除标志位：先读 SR 寄存器，在读 DR 寄存器 */
     /* USART 总线空闲中断：从忙碌到空闲 */
     if (USART_GetITStatus(USARTx, USART_IT_IDLE) != RESET)
     {
-        // USART_ClearITPendingBit(USARTx, USART_IT_IDLE);
+        /* USART_ClearITPendingBit(USARTx, USART_IT_IDLE); */
         USART_ReceiveData(USARTx);
         DMA_Dev* dma = &usart->dma;
         
-        DMA_Cmd(dma->rx_channel, DISABLE); // 关闭DMA
+        DMA_Cmd(dma->rx_channel, DISABLE); /* 关闭DMA */
         usart->rx_cnt = usart->rx_buf_size - DMA_GetCurrDataCounter(dma->rx_channel); //得到真正接收数据个数
         
         func();
         
-        DMA_ClearFlag(dma->rx_FLAG_TC); // 清除传输完成标志
-        // usart1.dma.rx_channel->NDTR = usart1.rx_buf_size; // 重新设置接收数据个数        
-        DMA_Cmd(dma->rx_channel, ENABLE);  // 开启DMA
+        DMA_ClearFlag(dma->rx_FLAG_TC); /* 清除传输完成标志 */
+        /* usart1.dma.rx_channel->NDTR = usart1.rx_buf_size; /* 重新设置接收数据个数         */
+        DMA_Cmd(dma->rx_channel, ENABLE);  /* 开启DMA */
     }
     
-    // 溢出：如果发生溢出，需要先读SR，再读DR寄存器，则可以清除不进入中断的问题
+    /* 溢出：如果发生溢出，需要先读SR，再读DR寄存器，则可以清除不进入中断的问题 */
     if (USART_GetFlagStatus(USARTx, USART_FLAG_ORE) == SET)
     {
         USART_ClearFlag(USARTx, USART_FLAG_ORE);
@@ -257,7 +257,7 @@ void SPI1_IRQHandler(void)
 {
     if (SPI_I2S_GetFlagStatus(SPI1, SPI_I2S_FLAG_RXNE) != RESET) 
     {
-        SPI_I2S_ClearFlag(SPI1, SPI_I2S_FLAG_RXNE); // 一定要清除标志位
+        SPI_I2S_ClearFlag(SPI1, SPI_I2S_FLAG_RXNE); /* 一定要清除标志位 */
         spi1.rx_buf[spi1.rx_cnt] = SPI_I2S_ReceiveData(SPI1);
         if (spi1.rx_cnt < spi1.rx_buf_size) {
             spi1.rx_cnt++;
@@ -272,7 +272,7 @@ void SPI2_IRQHandler(void)
 {
     if (SPI_I2S_GetFlagStatus(SPI2, SPI_I2S_FLAG_RXNE) != RESET)
     {
-        SPI_I2S_ClearFlag(SPI2, SPI_I2S_FLAG_RXNE); // 一定要清除标志位
+        SPI_I2S_ClearFlag(SPI2, SPI_I2S_FLAG_RXNE); /* 一定要清除标志位 */
         spi2.rx_buf[spi2.rx_cnt] = SPI_I2S_ReceiveData(SPI2);
         if (spi2.rx_cnt < spi2.rx_buf_size) {
             spi2.rx_cnt++;
@@ -403,4 +403,4 @@ void DMA1_Channel7_IRQHandler(void)
     }
 }
 
-/******************* (C) COPYRIGHT 2010 STMicroelectronics *****END OF FILE****/
+/******************* (C) COPYRIGHT 2010 STMicroelectronics *******************/

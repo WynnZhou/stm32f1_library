@@ -147,8 +147,8 @@ static void spi_configuration(SPI_Dev *spi, SPI_Master_Slave master_slave, SPI_M
     */
 
     SPI_InitStruct.SPI_Direction    = SPI_Direction_2Lines_FullDuplex;
-    SPI_InitStruct.SPI_Mode         = master_slave;            // SPI_Mode
-    SPI_InitStruct.SPI_DataSize     = SPI_DataSize_8b; // 8 bit
+    SPI_InitStruct.SPI_Mode         = master_slave; /* SPI_Mode */
+    SPI_InitStruct.SPI_DataSize     = SPI_DataSize_8b; /* 8 bit */
     switch(mode)
     {
         case Mode0_CPOL0_CPHA0:
@@ -168,7 +168,7 @@ static void spi_configuration(SPI_Dev *spi, SPI_Master_Slave master_slave, SPI_M
             SPI_InitStruct.SPI_CPHA = SPI_CPHA_2Edge;
             break;
     }
-    SPI_InitStruct.SPI_NSS                  = SPI_NSS_Soft; // soft ss
+    SPI_InitStruct.SPI_NSS                  = SPI_NSS_Soft; /* soft ss */
     SPI_InitStruct.SPI_BaudRatePrescaler    = SPI_BaudRatePrescaler_16;
     SPI_InitStruct.SPI_FirstBit             = SPI_FirstBit_MSB;
     SPI_InitStruct.SPI_CRCPolynomial        = 7;
@@ -201,7 +201,7 @@ void spi_it_rx_init(SPI_Dev *spi, uint8_t priority, uint8_t subPriority)
 {
     nvic_configuration(spi->SPIx_IRQn, priority, subPriority);
     /* Enable SPI_MASTER TXE interrupt */
-    // SPI_I2S_ITConfig(spi->SPIx, SPI_I2S_IT_TXE, ENABLE);
+    /* SPI_I2S_ITConfig(spi->SPIx, SPI_I2S_IT_TXE, ENABLE); */
     /* Enable SPI_SLAVE RXNE interrupt */
     SPI_I2S_ITConfig(spi->SPIx, SPI_I2S_IT_RXNE, ENABLE);
 }
@@ -262,17 +262,17 @@ void spi_write_buffer(SPI_Dev *spi, const uint8_t *buf, uint32_t length)
 {
     while (length--) {
         SPI_I2S_SendData(spi->SPIx, *buf++);
-        while (SPI_I2S_GetFlagStatus(spi->SPIx, SPI_I2S_FLAG_TXE) == RESET) // 锟饺达拷锟斤拷锟斤拷锟斤拷锟?
+        while (SPI_I2S_GetFlagStatus(spi->SPIx, SPI_I2S_FLAG_TXE) == RESET)
             ;
     }
 }
 
-// Reads and sends a byte array
+/* Reads and sends a byte array */
 void spi_transfer(SPI_Dev *spi, uint8_t *tx, uint8_t *rx, uint32_t length)
 {
     while (length--) {
         SPI_I2S_SendData(spi->SPIx, *tx++);
-        while (SPI_I2S_GetFlagStatus(spi->SPIx, SPI_I2S_FLAG_TXE) == RESET) // 锟饺达拷锟斤拷锟斤拷锟斤拷锟?
+        while (SPI_I2S_GetFlagStatus(spi->SPIx, SPI_I2S_FLAG_TXE) == RESET)
             ;
         while (SPI_I2S_GetFlagStatus(spi->SPIx, SPI_I2S_FLAG_RXNE) == RESET)
             ;

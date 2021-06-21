@@ -36,9 +36,9 @@
                                 GPIO_Init(IIC_SDA_PORT, &GPIO_InitStructure);       \
                             } while(0)
 
-#define IIC_SCL             PBout(3) // SCL
-#define IIC_SDA             PBout(4) // SDA
-#define READ_SDA            PBin(4)  // 输入SDA
+#define IIC_SCL             PBout(3) /* SCL */
+#define IIC_SDA             PBout(4) /* SDA */
+#define READ_SDA            PBin(4)  /* 输入SDA */
 
 void IIC_init(void);
 
@@ -51,16 +51,16 @@ void IIC_init(void);
  * @param  len:     数据长度
  * @retval ack
  */
-// 向I2C设备寄存器写入一个字节数据
+/* 向I2C设备寄存器写入一个字节数据 */
 uint8_t IIC_Write_Reg(uint8_t dev, uint8_t reg, uint8_t data);
 
-// 向I2C设备寄存器读取一个字节数据
+/* 向I2C设备寄存器读取一个字节数据 */
 uint8_t IIC_Read_Reg(uint8_t dev, uint8_t reg, uint8_t *data);
 
-// 向I2C设备寄存器读取一个字节数据
+/* 向I2C设备寄存器读取一个字节数据 */
 uint8_t IIC_Read_Word(uint8_t dev, uint8_t reg, uint16_t *data);
 
-// 向I2C设备寄存器读取多个字节数据
+/* 向I2C设备寄存器读取多个字节数据 */
 uint8_t IIC_Read_Regs(uint8_t dev, uint8_t reg, uint8_t *data, uint8_t len);
 
 #endif /* IIC_INIT_H */

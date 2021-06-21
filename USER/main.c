@@ -19,10 +19,10 @@
 void Board_init(void)
 {
     NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
-    // 在之间的代码很重要，不切换顺序，也不要删除，否则无法使用 IIC（PB3，PB4）
-    RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO, ENABLE);        // 开复用时钟
-    GPIO_PinRemapConfig(GPIO_Remap_SWJ_JTAGDisable, ENABLE);    // 禁用 JTAG，使能 SW
-    // 在之间的代码很重要，不切换顺序
+    /* 在之间的代码很重要，不切换顺序，也不要删除，否则无法使用 IIC（PB3，PB4）*/
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO, ENABLE);        /* 开复用时钟 */
+    GPIO_PinRemapConfig(GPIO_Remap_SWJ_JTAGDisable, ENABLE);    /* 禁用 JTAG，使能 SW */
+    /* 在之间的代码很重要，不切换顺序 */
 }
 
 int main(void)

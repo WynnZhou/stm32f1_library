@@ -20,7 +20,7 @@ void func_rcc_periph_clock_enable(uint32_t dev_base, uint32_t rcc_periph)
         case APB2PERIPH_BASE: RCC_APB2PeriphClockCmd(rcc_periph, ENABLE); return;
         case AHBPERIPH_BASE:  RCC_AHBPeriphClockCmd(rcc_periph, ENABLE); return;
     }
-    assert_param(0); // error
+    assert_param(0); /* error */
 }
 
 uint32_t func_rcc_periph_clock_rate(uint32_t dev_base)
@@ -34,6 +34,6 @@ uint32_t func_rcc_periph_clock_rate(uint32_t dev_base)
         case APB2PERIPH_BASE: return RCC_Clocks.PCLK2_Frequency / 1000000 * 2;
         case AHBPERIPH_BASE:  return RCC_Clocks.HCLK_Frequency  / 1000000;
     }
-    assert_param(0); // error
+    assert_param(0); /* error */
     return 72;
 }
