@@ -1,5 +1,5 @@
 /*
- * @Description: 
+ * @Description:
  * @FilePath: /STM32F103/USER/bsp/tim.c
  * @Author: Wei Zhou
  * @Github: https://github.com/zromyk
@@ -20,7 +20,7 @@ TIM_Dev tim7 =
     .TIMx_IRQn      = TIM7_IRQn
 };
 
-void TIM_us_init(TIM_Dev *tim, uint16_t us, uint8_t priority, uint8_t subPriority)
+void tim_us_init(TIM_Dev *tim, uint16_t us, uint8_t priority, uint8_t subPriority)
 {
     TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStruct;
 
@@ -37,7 +37,7 @@ void TIM_us_init(TIM_Dev *tim, uint16_t us, uint8_t priority, uint8_t subPriorit
     TIM_Cmd(tim->TIMx, ENABLE);
 }
 
-void TIM_ms_init(TIM_Dev *tim, uint16_t ms, uint8_t priority, uint8_t subPriority)
+void tim_ms_init(TIM_Dev *tim, uint16_t ms, uint8_t priority, uint8_t subPriority)
 {
     TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStruct;
 

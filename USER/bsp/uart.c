@@ -1,5 +1,5 @@
 /*
- * @Description: 
+ * @Description:
  * @FilePath: /STM32F103/USER/bsp/uart.c
  * @Author: Wei Zhou
  * @Github: https://github.com/zromyk
@@ -47,21 +47,21 @@ void assert_failed(uint8_t *file, uint32_t line)
 #pragma import(__use_no_semihosting)
 
 /* 标准库需要的支持函数 */
-struct __FILE 
-{ 
-    int handle; 
-}; 
+struct __FILE
+{
+    int handle;
+};
 
 FILE __stdout;
 
 /* 定义 _sys_exit() 以避免使用半主机模式     */
-void _sys_exit(int x) 
-{ 
-    x = x; 
+void _sys_exit(int x)
+{
+    x = x;
 }
 
 /* 重定义 fputc 函数  */
-int fputc(int ch, FILE *f) 
+int fputc(int ch, FILE *f)
 {
     while((USARTx_Debug->SR & 0X40) == 0);
     USARTx_Debug->DR = (uint8_t)ch;
@@ -77,7 +77,7 @@ uint8_t RxBuffer_USART2[RxBuffer_Size_USART2];
 uint8_t TxBuffer_USART3[TxBuffer_Size_USART3];
 uint8_t RxBuffer_USART3[RxBuffer_Size_USART3];
 
-USART_Dev usart1 = 
+USART_Dev usart1 =
 {
     .USARTx                 = USART1,
     .RCC_Periph_USART       = RCC_APB2Periph_USART1,
@@ -88,27 +88,27 @@ USART_Dev usart1 =
     */
     .pin_tx                 = PA9,
     .pin_rx                 = PA10,
-        
+
     .tx_buf                 = TxBuffer_USART1,
     .rx_buf                 = RxBuffer_USART1,
     .tx_buf_size            = TxBuffer_Size_USART1,
     .rx_buf_size            = RxBuffer_Size_USART1,
     .rx_cnt                 = 0,
-        
+
     .USARtx_IRQn            = USART1_IRQn,
-        
-    /*              
+
+    /*
         USART1_TX   DMA1
                     channel 4
-                    
+
         USART1_RX   DMA1
                     channel 5
     */
     .dma.DMAx               = DMA1,
     .dma.RCC_Periph_DMA     = RCC_AHBPeriph_DMA1,
-    
+
     .dma.tx_channel         = DMA1_Channel4,
-    .dma.tx_IRQn            = DMA1_Channel4_IRQn,  
+    .dma.tx_IRQn            = DMA1_Channel4_IRQn,
     .dma.tx_FLAG_TC         = DMA1_FLAG_TC4,
 
     .dma.rx_channel         = DMA1_Channel5,
@@ -116,7 +116,7 @@ USART_Dev usart1 =
     .dma.rx_FLAG_TC         = DMA1_FLAG_TC5,
 };
 
-USART_Dev usart2 = 
+USART_Dev usart2 =
 {
     .USARTx                 = USART2,
     .RCC_Periph_USART       = RCC_APB1Periph_USART2,
@@ -139,13 +139,13 @@ USART_Dev usart2 =
     /*
         USART2_TX   DMA1
                     channel 5
-                    
+
         USART2_RX   DMA1
                     channel 6
     */
     .dma.DMAx               = DMA1,
     .dma.RCC_Periph_DMA     = RCC_AHBPeriph_DMA1,
-    
+
     .dma.tx_channel         = DMA1_Channel5,
     .dma.tx_IRQn            = DMA1_Channel5_IRQn,
     .dma.tx_FLAG_TC         = DMA1_FLAG_TC5,
@@ -155,7 +155,7 @@ USART_Dev usart2 =
     .dma.rx_FLAG_TC         = DMA1_FLAG_TC6,
 };
 
-USART_Dev usart3 = 
+USART_Dev usart3 =
 {
     .USARTx                 = USART3,
     .RCC_Periph_USART       = RCC_APB1Periph_USART3,
@@ -166,25 +166,25 @@ USART_Dev usart3 =
     */
     .pin_tx                 = PB10,
     .pin_rx                 = PB11,
-    
+
     .tx_buf                 = TxBuffer_USART3,
     .rx_buf                 = RxBuffer_USART3,
     .tx_buf_size            = TxBuffer_Size_USART3,
     .rx_buf_size            = RxBuffer_Size_USART3,
     .rx_cnt                 = 0,
-        
+
     .USARtx_IRQn            = USART3_IRQn,
-        
+
     /*
         USART3_TX   DMA1
                     channel 2
-                    
+
         USART3_RX   DMA1
                     channel 3
     */
     .dma.DMAx               = DMA1,
     .dma.RCC_Periph_DMA     = RCC_AHBPeriph_DMA1,
-    
+
     .dma.tx_channel         = DMA1_Channel2,
     .dma.tx_IRQn            = DMA1_Channel2_IRQn,
     .dma.tx_FLAG_TC         = DMA1_FLAG_TC2,
@@ -197,21 +197,21 @@ USART_Dev usart3 =
 static void gpio_configuration(USART_Dev *usart)
 {
     gpio_af_init(usart->pin_tx);
-    gpio_in_init(usart->pin_rx, GPIO_PuPd_NOPULL); 
+    gpio_in_init(usart->pin_rx, GPIO_PuPd_NOPULL);
 }
 
 static void usart_configuration(USART_Dev *usart, uint32_t baudRate)
 {
     USART_InitTypeDef USART_InitStruct;
-    
+
     rcc_periph_clock_enable(usart->USARTx, usart->RCC_Periph_USART);
-    
+
     /* Enable the USART2 Pins Software Remapping */
     /* GPIO_PinRemapConfig(usart->GPIO_Remap_USART, ENABLE); */
-    
+
     /* USART configuration -------------------------------------------*/
       /* USART configured as follow:
-            - BaudRate = (baudRate) baud  
+            - BaudRate = (baudRate) baud
             - Word Length = 8 Bits
             - One Stop Bit
             - No parity
@@ -224,7 +224,7 @@ static void usart_configuration(USART_Dev *usart, uint32_t baudRate)
     USART_InitStruct.USART_Parity        = USART_Parity_No;
     USART_InitStruct.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
     USART_InitStruct.USART_Mode          = USART_Mode_Rx | USART_Mode_Tx;
-    
+
     /* Configure the USARTx */
     USART_Init(usart->USARTx, &USART_InitStruct);
 }
@@ -247,7 +247,7 @@ void usart_init(USART_Dev *usart, uint32_t baudRate, uint8_t priority, uint8_t s
 void usart_user_define_init_init(USART_Dev *usart, USART_InitTypeDef *init_struct, uint8_t priority, uint8_t subPriority)
 {
     gpio_configuration(usart);
-    
+
     /* usart_configuration(usart, baudRate); */
     rcc_periph_clock_enable(usart->USARTx, usart->RCC_Periph_USART);
     USART_Init(usart->USARTx, init_struct); /* Configure the USARTx */
@@ -303,7 +303,7 @@ void usart_dma_tx_size_enable(USART_Dev *usart, uint32_t size)
     DMA_Cmd(usart->dma.tx_channel, ENABLE);
 }
 
-void USART_DMA_Tx_Enable(USART_Dev *usart)
+void usart_dma_tx_enable(USART_Dev *usart)
 {
     usart_dma_tx_size_enable(usart, usart->tx_buf_size);
 }

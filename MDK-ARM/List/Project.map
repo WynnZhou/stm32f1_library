@@ -252,19 +252,19 @@ Section Cross References
     spi.o(i.spi_write_byte) refers to stm32f10x_spi.o(i.SPI_I2S_SendData) for SPI_I2S_SendData
     spi.o(i.spi_write_byte) refers to stm32f10x_spi.o(i.SPI_I2S_GetFlagStatus) for SPI_I2S_GetFlagStatus
     spi.o(.data) refers to spi.o(.bss) for TxBuffer_SPI1
-    tim.o(i.TIM_ms_init) refers to rcc.o(i.func_rcc_periph_clock_enable) for func_rcc_periph_clock_enable
-    tim.o(i.TIM_ms_init) refers to rcc.o(i.func_rcc_periph_clock_rate) for func_rcc_periph_clock_rate
-    tim.o(i.TIM_ms_init) refers to stm32f10x_tim.o(i.TIM_TimeBaseInit) for TIM_TimeBaseInit
-    tim.o(i.TIM_ms_init) refers to nvic.o(i.nvic_configuration) for nvic_configuration
-    tim.o(i.TIM_ms_init) refers to stm32f10x_tim.o(i.TIM_ITConfig) for TIM_ITConfig
-    tim.o(i.TIM_ms_init) refers to stm32f10x_tim.o(i.TIM_Cmd) for TIM_Cmd
-    tim.o(i.TIM_us_init) refers to rcc.o(i.func_rcc_periph_clock_enable) for func_rcc_periph_clock_enable
-    tim.o(i.TIM_us_init) refers to rcc.o(i.func_rcc_periph_clock_rate) for func_rcc_periph_clock_rate
-    tim.o(i.TIM_us_init) refers to stm32f10x_tim.o(i.TIM_TimeBaseInit) for TIM_TimeBaseInit
-    tim.o(i.TIM_us_init) refers to nvic.o(i.nvic_configuration) for nvic_configuration
-    tim.o(i.TIM_us_init) refers to stm32f10x_tim.o(i.TIM_ITConfig) for TIM_ITConfig
-    tim.o(i.TIM_us_init) refers to stm32f10x_tim.o(i.TIM_Cmd) for TIM_Cmd
-    uart.o(i.USART_DMA_Tx_Enable) refers to uart.o(i.usart_dma_tx_size_enable) for usart_dma_tx_size_enable
+    tim.o(i.tim_ms_init) refers to rcc.o(i.func_rcc_periph_clock_enable) for func_rcc_periph_clock_enable
+    tim.o(i.tim_ms_init) refers to rcc.o(i.func_rcc_periph_clock_rate) for func_rcc_periph_clock_rate
+    tim.o(i.tim_ms_init) refers to stm32f10x_tim.o(i.TIM_TimeBaseInit) for TIM_TimeBaseInit
+    tim.o(i.tim_ms_init) refers to nvic.o(i.nvic_configuration) for nvic_configuration
+    tim.o(i.tim_ms_init) refers to stm32f10x_tim.o(i.TIM_ITConfig) for TIM_ITConfig
+    tim.o(i.tim_ms_init) refers to stm32f10x_tim.o(i.TIM_Cmd) for TIM_Cmd
+    tim.o(i.tim_us_init) refers to rcc.o(i.func_rcc_periph_clock_enable) for func_rcc_periph_clock_enable
+    tim.o(i.tim_us_init) refers to rcc.o(i.func_rcc_periph_clock_rate) for func_rcc_periph_clock_rate
+    tim.o(i.tim_us_init) refers to stm32f10x_tim.o(i.TIM_TimeBaseInit) for TIM_TimeBaseInit
+    tim.o(i.tim_us_init) refers to nvic.o(i.nvic_configuration) for nvic_configuration
+    tim.o(i.tim_us_init) refers to stm32f10x_tim.o(i.TIM_ITConfig) for TIM_ITConfig
+    tim.o(i.tim_us_init) refers to stm32f10x_tim.o(i.TIM_Cmd) for TIM_Cmd
+    uart.o(i.usart_dma_tx_enable) refers to uart.o(i.usart_dma_tx_size_enable) for usart_dma_tx_size_enable
     uart.o(i.fputc) refers to uart.o(.data) for USARTx_Debug
     uart.o(i.gpio_configuration) refers to gpio.o(i.gpio_af_init) for gpio_af_init
     uart.o(i.gpio_configuration) refers to gpio.o(i.gpio_in_init) for gpio_in_init
@@ -835,10 +835,10 @@ Removing Unused input sections from the image.
     Removing spi.o(i.spi_user_define_init), (48 bytes).
     Removing spi.o(i.spi_write_buffer), (44 bytes).
     Removing spi.o(i.spi_write_byte), (30 bytes).
-    Removing tim.o(i.TIM_ms_init), (110 bytes).
-    Removing tim.o(i.TIM_us_init), (90 bytes).
+    Removing tim.o(i.tim_ms_init), (110 bytes).
+    Removing tim.o(i.tim_us_init), (90 bytes).
     Removing tim.o(.data), (12 bytes).
-    Removing uart.o(i.USART_DMA_Tx_Enable), (14 bytes).
+    Removing uart.o(i.usart_dma_tx_enable), (14 bytes).
     Removing uart.o(i._sys_exit), (4 bytes).
     Removing uart.o(i.fputc), (32 bytes).
     Removing uart.o(i.gpio_configuration), (20 bytes).
@@ -1313,7 +1313,7 @@ Image component sizes
 ==============================================================================
 
 
-      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug
 
       2068        180        336        348       1348     288352   Grand Totals
       2068        180        336        156       1348     288352   ELF Image Totals (compressed)
